@@ -54,7 +54,8 @@ public class DiseaseNotificationService {
   private final PdfGenerator pdfGenerator;
   private final HtmlTemplateParser templateParser;
   private final DiseaseNotificationTemplateDtoFactory diseaseNotificationTemplateDtoFactory;
-
+  private @Value("${feature.flag.pdf-second-page-default-value}") boolean
+      isPdfSecondPageDefaultValue;
   private @Value("${pdfgen.template.disease-notification}") String diseaseNotificationTemplate;
 
   @Observed(
@@ -94,7 +95,8 @@ public class DiseaseNotificationService {
   }
 
   private PdfData generatePdfFromBundle(final Bundle bundle) throws PdfGenerationException {
-    DiseaseNotificationTemplateDto data = diseaseNotificationTemplateDtoFactory.create(bundle);
+    DiseaseNotificationTemplateDto data =
+        diseaseNotificationTemplateDtoFactory.create(bundle, isPdfSecondPageDefaultValue);
     String html = createHtml(data);
     return new PdfData(this.pdfGenerator.generatePdfFromHtml(html));
   }

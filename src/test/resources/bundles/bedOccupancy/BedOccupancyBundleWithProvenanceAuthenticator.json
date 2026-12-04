@@ -93,6 +93,14 @@
       "fullUrl": "https://demis.rki.de/fhir/Organization/5e1e89ce-7a44-4ec1-801c-0f988992e8ff",
       "resource": {
         "resourceType": "Organization",
+        "contact": [
+          {
+            "name": {
+              "family": "Mustermann",
+              "given": ["Max"]
+            }
+          }
+        ],
         "id": "5e1e89ce-7a44-4ec1-801c-0f988992e8ff",
         "meta": {
           "profile": [

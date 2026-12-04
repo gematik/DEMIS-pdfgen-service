@@ -60,7 +60,10 @@ public class LaboratoryReportTemplateDtoFactory {
   private final QrGenerator qrGenerator;
   private final WatermarkService watermarkService;
 
-  public LaboratoryReportTemplateDto create(final Bundle bundle, final boolean qrCodeOnLastPage) {
+  public LaboratoryReportTemplateDto create(
+      final Bundle bundle,
+      final boolean qrCodeOnLastPage,
+      final boolean isPdfSecondPageDefaultValue) {
     Optional<String> notificationIdOptional =
         bundle.getEntry().stream()
             .map(BundleEntryComponent::getResource)
@@ -89,7 +92,8 @@ public class LaboratoryReportTemplateDtoFactory {
             .submitter(submitterFactory.create(bundle))
             .labReport(labReportFactory.create(bundle))
             .authentication(authenticationFactory.create(bundle))
-            .qrCodeOnLastPage(qrCodeOnLastPage);
+            .qrCodeOnLastPage(qrCodeOnLastPage)
+            .pdfSecondPageDefaultValue(isPdfSecondPageDefaultValue);
     watermarkService.getWatermarkBase64Image().ifPresent(builder::watermarkBase64Image);
     return builder.build();
   }

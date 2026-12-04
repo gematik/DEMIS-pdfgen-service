@@ -38,7 +38,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
+@SpringBootTest(properties = "feature.flag.bed-pdf-adaptation=false")
 class BedOccupancyServiceIntegrationTest {
 
   @Autowired private BedOccupancyService bedOccupancyService;

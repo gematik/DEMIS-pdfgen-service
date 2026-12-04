@@ -120,6 +120,6 @@ class LaboratoryReportHtmlTemplateParserIntegrationTest {
 
   private LaboratoryReportTemplateDto createLaboratoryReportTemplateDto() throws Exception {
     Bundle bundle = (Bundle) fhirParser.parseFromJson(LABORATORY_REPORT_BUNDLE_DV2_JSON);
-    return dtoFactory.create(bundle, true);
+    return dtoFactory.create(bundle, true, true);
   }
 }

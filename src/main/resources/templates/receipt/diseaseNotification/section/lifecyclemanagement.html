@@ -31,12 +31,12 @@
                 <span class="blue-font small-font"
                       th:text='#{common.notified.person.birthdate-short}'></span>
                 <span class="small-font"
-                      th:text='${diseaseNotificationTemplateDto.notifiedPersonDTO.anonymized().birthdate()}'></span>
+                      th:text='${#strings.isEmpty(diseaseNotificationTemplateDto.notifiedPersonDTO.anonymized().birthdate()) && diseaseNotificationTemplateDto.isPdfSecondPageDefaultValue() ? #messages.msg("common.lifecycle.no-data") : diseaseNotificationTemplateDto.notifiedPersonDTO.anonymized().birthdate()}'></span>
                 <br/>
                 <span class="blue-font small-font"
                       th:text='#{common.notified.person.postal-code-short}'></span>
                 <span class="small-font"
-                      th:text='${diseaseNotificationTemplateDto.notifiedPersonDTO.anonymized().shortPostalCode()}'></span>
+                      th:text='${#strings.isEmpty(diseaseNotificationTemplateDto.notifiedPersonDTO.anonymized().shortPostalCode()) && diseaseNotificationTemplateDto.isPdfSecondPageDefaultValue() ? #messages.msg("common.lifecycle.no-data") : diseaseNotificationTemplateDto.notifiedPersonDTO.anonymized().shortPostalCode()}'></span>
             </div>
             <br/>
             <br/>
@@ -68,12 +68,12 @@
                         <span class="blue-font small-font"
                               th:text='#{disease-notification.conditionDTO.recorded-date}'></span>
                         <span class="small-font"
-                              th:text='${#strings.isEmpty(diseaseNotificationTemplateDto.conditionDTO.recordedDate()?.dateWithoutTime) ? #messages.msg("disease-notification.lifecycle.no-data") : diseaseNotificationTemplateDto.conditionDTO.recordedDate().dateWithoutTime}'></span>
+                              th:text='${#strings.isEmpty(diseaseNotificationTemplateDto.conditionDTO.recordedDate()?.dateWithoutTime) ? #messages.msg("common.lifecycle.no-data") : diseaseNotificationTemplateDto.conditionDTO.recordedDate().dateWithoutTime}'></span>
                         <br/>
                         <span class="blue-font small-font"
                               th:text='#{disease-notification.conditionDTO.onset-date}'></span>
                         <span class="small-font"
-                              th:text='${#strings.isEmpty(diseaseNotificationTemplateDto.conditionDTO.onsetDate()?.dateWithoutTime) ? #messages.msg("disease-notification.lifecycle.no-data") : diseaseNotificationTemplateDto.conditionDTO.onsetDate().dateWithoutTime}'></span>
+                              th:text='${#strings.isEmpty(diseaseNotificationTemplateDto.conditionDTO.onsetDate()?.dateWithoutTime) ? #messages.msg("common.lifecycle.no-data") : diseaseNotificationTemplateDto.conditionDTO.onsetDate().dateWithoutTime}'></span>
                     </th:block>
 
                     <th:block th:if="${diseaseNotificationTemplateDto.conditionDTO.displaySymptoms()}">
@@ -81,7 +81,7 @@
                         <span class="blue-font small-font"
                               th:text='#{disease-notification.conditionDTO.evidence}'></span>
                             <span class="small-font"
-                                  th:text='${#strings.isEmpty(diseaseNotificationTemplateDto.conditionDTO.allSymptoms) ? #messages.msg("disease-notification.lifecycle.no-data") : diseaseNotificationTemplateDto.conditionDTO.allSymptoms}'></span>
+                                  th:text='${#strings.isEmpty(diseaseNotificationTemplateDto.conditionDTO.allSymptoms) ? #messages.msg("common.lifecycle.no-data") : diseaseNotificationTemplateDto.conditionDTO.allSymptoms}'></span>
                     </th:block>
 
                     <span class="notes-row">
@@ -90,7 +90,7 @@
                               th:text='#{disease-notification.conditionDTO.note}'></span>
                         <span class="small-font notes-value"
                               th:if="${#lists.isEmpty(diseaseNotificationTemplateDto.conditionDTO.notes())}"
-                                  th:text='#{disease-notification.lifecycle.no-data}'>
+                                  th:text='#{common.lifecycle.no-data}'>
                         </span>
                         <span class="notes-value"
                               th:if="${!#lists.isEmpty(diseaseNotificationTemplateDto.conditionDTO.notes())}">
@@ -117,13 +117,13 @@
                                     <span class="blue-font heavy-font" th:text='${subitem.text}'></span>
                                     <br/>
                                     <span class="blue-font small-font" th:text='#{disease-notification.common-questions.lab.name}'></span>
-                                    <span class="small-font" th:text='${#strings.isEmpty(lab.nameAndType) ? #messages.msg("disease-notification.lifecycle.no-data") : lab.nameAndType}'></span>
+                                    <span class="small-font" th:text='${#strings.isEmpty(lab.nameAndType) ? #messages.msg("common.lifecycle.no-data") : lab.nameAndType}'></span>
                                     <br/>
                                     <span class="blue-font small-font" th:text='#{common.section.address.header}'></span>
-                                    <span class="small-font" th:text='${#strings.isEmpty(lab.addressDTO?.fullAddressAsSingleLine) ? #messages.msg("disease-notification.lifecycle.no-data") : lab.addressDTO?.fullAddressAsSingleLine}'></span>
+                                    <span class="small-font" th:text='${#strings.isEmpty(lab.addressDTO?.fullAddressAsSingleLine) ? #messages.msg("common.lifecycle.no-data") : lab.addressDTO?.fullAddressAsSingleLine}'></span>
                                     <br/>
                                     <span class="blue-font small-font" th:text='#{common.section.contact.header}'></span>
-                                    <span class="small-font" th:text='${#strings.isEmpty(lab.telecomsAsMultipleLines) ? #messages.msg("disease-notification.lifecycle.no-data") : lab.telecomsAsMultipleLines}'></span>
+                                    <span class="small-font" th:text='${#strings.isEmpty(lab.telecomsAsMultipleLines) ? #messages.msg("common.lifecycle.no-data") : lab.telecomsAsMultipleLines}'></span>
                                 </th:block>
                             </th:block>
                         </div>

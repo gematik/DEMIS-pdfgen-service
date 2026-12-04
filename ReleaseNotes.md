@@ -2,6 +2,15 @@
 
 # Release pdfgen-Service
 
+## Release 2.13.0
+- Updated minor/patch versions of dependencies
+- updated receipt of bed occupancy
+- added default value for lab order id for laboratory report PDF second page
+- added default value for birthdate and postal code for PDF second page
+- added FEATURE_FLAG_PDF_SECOND_PAGE_DEFAULT_VALUE
+- updated docker base image to gematik1/osadl-alpine-openjdk25-jre:1.1.1
+- added NPE guards to bedoccupancy receipt template
+
 ## Release 2.12.1
 - add date fields for §7.3 disease notifications from PDF second page for toxd and echd only
 - removed FEATURE_FLAG_PDF_OPTIMIZATION

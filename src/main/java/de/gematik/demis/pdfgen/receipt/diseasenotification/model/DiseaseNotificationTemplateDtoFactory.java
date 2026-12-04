@@ -64,7 +64,8 @@ public class DiseaseNotificationTemplateDtoFactory {
   private final WatermarkService watermarkService;
 
   @Nullable
-  public DiseaseNotificationTemplateDto create(final Bundle bundle) {
+  public DiseaseNotificationTemplateDto create(
+      final Bundle bundle, final boolean isPdfSecondPageDefaultValue) {
     if (bundle == null) {
       return null;
     }
@@ -78,7 +79,8 @@ public class DiseaseNotificationTemplateDtoFactory {
             .notifiedPersonDTO(notifiedPersonFactory.create(bundle))
             .conditionDTO(conditionFactory.create(bundle))
             .commonQuestionnaire(questionnaireService.createCommonQuestionnaire(bundle))
-            .authentication(authenticationFactory.create(bundle));
+            .authentication(authenticationFactory.create(bundle))
+            .pdfSecondPageDefaultValue(isPdfSecondPageDefaultValue);
     Questionnaire specific = questionnaireService.createSpecificQuestionnaire(bundle);
     if (specific != null) {
       builder.specificQuestionnaire(specific);

@@ -358,7 +358,6 @@ class DiseaseNotificationControllerIntegrationTest {
       generatePdfFromBundleXmlStringWithFeatureFlagHospitalizationFlag_shouldRespond200WithPdf_DiseaseNotificationWithProvenanceBundId()
           throws Exception {
 
-    when(featureFlags.isHospitalizationOrder()).thenReturn(true);
     final String expectedHospitalizationOrder =
         """
             Aufnahme in ein Krankenhaus Ja

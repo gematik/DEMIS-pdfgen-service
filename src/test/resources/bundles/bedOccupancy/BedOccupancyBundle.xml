@@ -106,6 +106,12 @@
                     </coding>
                 </type>
                 <name value="Sankt Gertrauden-Krankenhaus GmbH"/>
+                <contact>
+                    <name>
+                        <family value="Mustermann"/>
+                        <given value="Max"/>
+                    </name>
+                </contact>
                 <telecom>
                     <system value="phone"/>
                     <value value="309876543210"/>
