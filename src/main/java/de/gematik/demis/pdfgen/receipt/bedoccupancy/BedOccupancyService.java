@@ -28,6 +28,7 @@ package de.gematik.demis.pdfgen.receipt.bedoccupancy;
  */
 
 import de.gematik.demis.fhirparserlibrary.FhirParser;
+import de.gematik.demis.pdfgen.FeatureFlags;
 import de.gematik.demis.pdfgen.pdf.PdfData;
 import de.gematik.demis.pdfgen.pdf.PdfGenerationException;
 import de.gematik.demis.pdfgen.pdf.PdfGenerator;
@@ -55,7 +56,10 @@ public class BedOccupancyService {
   private final FhirParser fhirParser;
   private final PdfGenerator pdfGenerator;
   private final HtmlTemplateParser htmlTemplateParser;
+  private final FeatureFlags featureFlags;
   private @Value("${pdfgen.template.bed-occupancy}") String bedOccupancyTemplate;
+  private @Value("${pdfgen.template.bed-occupancy-bed-pdf-adaptation}") String
+      bedOccupancyTemplateBedPdfAdaptation;
 
   private static String readJsonBundle() {
     try (InputStream in =
@@ -108,7 +112,10 @@ public class BedOccupancyService {
   }
 
   private String createHtml(Bundle bundle) {
-    return this.htmlTemplateParser.process(
-        this.bedOccupancyFactory.create(bundle), this.bedOccupancyTemplate);
+    String template =
+        featureFlags.isBedPdfAdaptation()
+            ? this.bedOccupancyTemplateBedPdfAdaptation
+            : this.bedOccupancyTemplate;
+    return this.htmlTemplateParser.process(this.bedOccupancyFactory.create(bundle), template);
   }
 }

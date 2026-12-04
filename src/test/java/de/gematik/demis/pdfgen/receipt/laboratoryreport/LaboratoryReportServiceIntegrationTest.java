@@ -37,6 +37,7 @@ import java.io.IOException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.jetbrains.annotations.NotNull;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -49,6 +50,70 @@ class LaboratoryReportServiceIntegrationTest {
       Pattern.compile("DEMIS.+Lifecyclemanagement");
 
   @Autowired private LaboratoryReportService laboratoryReportService;
+
+  @Nested
+  @SpringBootTest(properties = "feature.flag.pdf-second-page-default-value=true")
+  class FeatureFlagPdfSecondPageDefaultValueEnabled {
+
+    @Test
+    void
+        generatePdfFromBundleJsonString_shouldCreateBinaryPdfFromJsonFhirBundle_defaultValuesSecondPage()
+            throws Exception {
+      final String pdfText =
+          generateAndValidateLaboratoryReportPdf(
+              laboratoryReportService.generatePdfFromBundleJsonString(
+                  LABORATORY_REPORT_BUNDLE_DV2_MISSING_BIRTHDATE_PLZ_LABORDERID_JSON));
+      assertThat(pdfText)
+          .contains("Geburtsdatum (Monat/Jahr) Keine Angabe")
+          .contains("Ersten 3 Ziffern der PLZ der Adresse Keine Angabe")
+          .contains("Laboreigene Auftragsnummer Keine Angabe");
+    }
+
+    @Test
+    void generatePdfFromBundleJsonString_shouldCreateBinaryPdfFromJsonFhirBundle()
+        throws Exception {
+      final String pdfText =
+          generateAndValidateLaboratoryReportPdf(
+              laboratoryReportService.generatePdfFromBundleJsonString(
+                  LABORATORY_REPORT_BUNDLE_DV2_JSON));
+      assertThat(pdfText)
+          .contains("Geburtsdatum (Monat/Jahr) 02/1950")
+          .contains("Ersten 3 Ziffern der PLZ der Adresse 130")
+          .contains("Laboreigene Auftragsnummer 2021-000672922");
+    }
+  }
+
+  @Nested
+  @SpringBootTest(properties = "feature.flag.pdf-second-page-default-value=false")
+  class FeatureFlagPdfSecondPageDefaultValueDisabled {
+
+    @Test
+    void
+        generatePdfFromBundleJsonString_shouldCreateBinaryPdfFromJsonFhirBundle_defaultValuesSecondPage()
+            throws Exception {
+      final String pdfText =
+          generateAndValidateLaboratoryReportPdf(
+              laboratoryReportService.generatePdfFromBundleJsonString(
+                  LABORATORY_REPORT_BUNDLE_DV2_MISSING_BIRTHDATE_PLZ_LABORDERID_JSON));
+      assertThat(pdfText)
+          .contains("Geburtsdatum (Monat/Jahr) \n")
+          .contains("Ersten 3 Ziffern der PLZ der Adresse \n")
+          .contains("Laboreigene Auftragsnummer \n");
+    }
+
+    @Test
+    void generatePdfFromBundleJsonString_shouldCreateBinaryPdfFromJsonFhirBundle()
+        throws Exception {
+      final String pdfText =
+          generateAndValidateLaboratoryReportPdf(
+              laboratoryReportService.generatePdfFromBundleJsonString(
+                  LABORATORY_REPORT_BUNDLE_DV2_JSON));
+      assertThat(pdfText)
+          .contains("Geburtsdatum (Monat/Jahr) 02/1950")
+          .contains("Ersten 3 Ziffern der PLZ der Adresse 130")
+          .contains("Laboreigene Auftragsnummer 2021-000672922");
+    }
+  }
 
   @Test
   void generatePdfFromBundleJsonString_shouldCreateBinaryPdfFromJsonFhirBundle() throws Exception {

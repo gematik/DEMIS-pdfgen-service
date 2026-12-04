@@ -32,6 +32,7 @@ import de.gematik.demis.pdfgen.receipt.common.model.enums.TelecomTypeEnum;
 import de.gematik.demis.pdfgen.receipt.common.model.enums.TelecomUseEnum;
 import de.gematik.demis.pdfgen.receipt.common.model.section.Metadata;
 import de.gematik.demis.pdfgen.receipt.common.model.subsection.AddressDTO;
+import de.gematik.demis.pdfgen.receipt.common.model.subsection.NameDTO;
 import de.gematik.demis.pdfgen.receipt.common.model.subsection.OrganizationDTO;
 import de.gematik.demis.pdfgen.receipt.common.model.subsection.Telecom;
 import de.gematik.demis.pdfgen.test.helper.HtmlContentMatcher;
@@ -45,6 +46,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 class BedOccupancyHtmlTemplateParserIntegrationTest {
 
   private static final String BED_OCCUPANCY_TEMPLATE = "receipt/bedOccupancy/bedOccupancyTemplate";
+  private static final String BED_OCCUPANCY_TEMPLATE_BED_PDF_ADAPTATION =
+      "receipt/bedOccupancy/bedOccupancyTemplateBedPdfAdaptation";
   private static final String URL_WITHOUT_SCHEME = "vd6gU";
   private static final String URL_WITH_HTTP = "http://oVRHV";
   private static final String URL_WITH_HTTPS = "https://jIg1p";
@@ -92,6 +95,44 @@ class BedOccupancyHtmlTemplateParserIntegrationTest {
     matcher.assertMatches();
   }
 
+  @Test
+  void shouldCreateHtmlFromBedOccupancyBedPdfAdaptation() {
+    // given
+    OrganizationDTO organization = createOrganization();
+    BedOccupancy bedOccupancy = createBedOccupancy(organization);
+
+    // when
+    String html = parser.process(bedOccupancy, BED_OCCUPANCY_TEMPLATE_BED_PDF_ADAPTATION);
+
+    // then
+    Metadata metadata = bedOccupancy.getMetadata();
+    HtmlContentMatcher matcher =
+        new HtmlContentMatcher(html)
+            .addRow("Meldungs-ID", bedOccupancy.getNotificationId())
+            .addRow("Meldevorgangs-ID", metadata.getIdentifier())
+            .addDateTimeRow("Meldungserstellung", metadata.getDate())
+            .addSectionTitle("Meldende Einrichtung")
+            .addRow("Kontaktperson", organization.getNameDTO().getText())
+            .addRow("Name", organization.getName())
+            .addRow("Identifier", organization.getId())
+            .addRow("Adresse", createExpectedAddress(organization.getAddressDTO()))
+            .addTelecomTitle("Kontakt")
+            .addTelecomEntry("Telefon:", PHONE_WORK, "Dienstlich")
+            .addTelecomEntry("Telefon:", PHONE_MOBILE, "Mobil")
+            .addTelecomEntry("Fax:", FAX, null)
+            .addTelecomEntry("E-Mail:", EMAIL, null)
+            .addTelecomEntry("URL:", "https://" + URL_WITHOUT_SCHEME, "Privat")
+            .addTelecomEntry("URL:", URL_WITH_HTTP, null)
+            .addTelecomEntry("URL:", URL_WITH_HTTPS, null)
+            .addSectionTitle("Belegte Betten auf den Normalstationen des meldenden Standortes")
+            .addRow("Erwachsenenbetten", bedOccupancy.getNumberOccupiedBedsGeneralWardAdults())
+            .addRow("Kinderbetten", bedOccupancy.getNumberOccupiedBedsGeneralWardChildren())
+            .addSectionTitle("Betreibbare Betten auf den Normalstationen des meldenden Standortes")
+            .addRow("Erwachsenenbetten", bedOccupancy.getNumberOperableBedsGeneralWardAdults())
+            .addRow("Kinderbetten", bedOccupancy.getNumberOperableBedsGeneralWardChildren());
+    matcher.assertMatches();
+  }
+
   private BedOccupancy createBedOccupancy(OrganizationDTO organization) {
     return BedOccupancy.builder()
         .metadata(Metadata.builder().identifier("bT87D").date(DateTimeHolder.now()).build())
@@ -108,9 +149,14 @@ class BedOccupancyHtmlTemplateParserIntegrationTest {
     return OrganizationDTO.builder()
         .id("fYyBP")
         .name("rQE5D")
+        .nameDTO(createNameDto())
         .addressDTO(createAddress())
         .telecoms(createTelecoms())
         .build();
+  }
+
+  private NameDTO createNameDto() {
+    return NameDTO.builder().text("Dr Melderina Melderson").build();
   }
 
   private AddressDTO createAddress() {

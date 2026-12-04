@@ -56,6 +56,8 @@ public class LaboratoryReportService {
   private final LaboratoryReportTemplateDtoFactory laboratoryReportTemplateDtoFactory;
   private @Value("${pdfgen.template.laboratory-report}") String laboratoryReportTemplate;
   private @Value("${pdfgen.lastpage.qrcode.enabled}") boolean qrCodeOnLastPage;
+  private @Value("${feature.flag.pdf-second-page-default-value}") boolean
+      isPdfSecondPageDefaultValue;
 
   @Observed(
       name = "laboratory-json",
@@ -100,7 +102,8 @@ public class LaboratoryReportService {
 
   private PdfData generatePdfFromBundle(final Bundle bundle) throws PdfGenerationException {
     LaboratoryReportTemplateDto laboratoryReportTemplateDto =
-        this.laboratoryReportTemplateDtoFactory.create(bundle, this.qrCodeOnLastPage);
+        this.laboratoryReportTemplateDtoFactory.create(
+            bundle, this.qrCodeOnLastPage, this.isPdfSecondPageDefaultValue);
     return generatePdfFromDto(laboratoryReportTemplateDto);
   }
 

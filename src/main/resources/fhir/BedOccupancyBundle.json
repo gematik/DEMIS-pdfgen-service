@@ -120,6 +120,15 @@
             "postalCode": "10713",
             "country": "20422"
           }
+        ],
+        "contact": [
+          {
+            "name": {
+              "prefix": ["Dr"],
+              "given": ["Melderina"],
+              "family": "Melderson"
+            }
+          }
         ]
       }
     },

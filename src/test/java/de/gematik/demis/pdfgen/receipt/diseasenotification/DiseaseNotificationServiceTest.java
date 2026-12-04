@@ -29,6 +29,7 @@ package de.gematik.demis.pdfgen.receipt.diseasenotification;
 
 import static de.gematik.demis.pdfgen.test.helper.FhirFactory.DISEASE_NOTIFICATION_BUNDLE_HIV_JSON;
 import static de.gematik.demis.pdfgen.test.helper.FhirFactory.DISEASE_NOTIFICATION_BUNDLE_JSON;
+import static de.gematik.demis.pdfgen.test.helper.FhirFactory.DISEASE_NOTIFICATION_BUNDLE_MISSING_BIRTHDATE_PLZ_JSON;
 import static de.gematik.demis.pdfgen.test.helper.FhirFactory.DISEASE_NOTIFICATION_BUNDLE_TOXD_JSON;
 import static de.gematik.demis.pdfgen.test.helper.FhirFactory.DISEASE_NOTIFICATION_BUNDLE_WITHOUT_LAB_SPECIMEN_LAB_DETAILS_JSON;
 import static de.gematik.demis.pdfgen.test.helper.FhirFactory.DISEASE_NOTIFICATION_BUNDLE_WITHOUT_LAB_SPECIMEN_TAKEN_JSON;
@@ -90,7 +91,8 @@ class DiseaseNotificationServiceTest {
         DiseaseNotificationTemplateDto.builder().notifiedPersonDTO(notifiedPersonDTO).build();
 
     when(fhirParser.parseFromJson(DISEASE_NOTIFICATION_BUNDLE_JSON)).thenReturn(b);
-    when(diseaseNotificationTemplateDtoFactory.create(any(Bundle.class))).thenReturn(dto);
+    when(diseaseNotificationTemplateDtoFactory.create(any(Bundle.class), any(Boolean.class)))
+        .thenReturn(dto);
     when(templateParser.process(dto, diseaseNotificationTemplate)).thenReturn("resultString");
     byte[] bytes = "resultString".getBytes();
     when(pdfGenerator.generatePdfFromHtml("resultString")).thenReturn(bytes);
@@ -111,7 +113,8 @@ class DiseaseNotificationServiceTest {
         DiseaseNotificationTemplateDto.builder().notifiedPersonDTO(notifiedPersonDTO).build();
 
     when(fhirParser.parseFromXml(DISEASE_NOTIFICATION_BUNDLE_XML)).thenReturn(b);
-    when(diseaseNotificationTemplateDtoFactory.create(any(Bundle.class))).thenReturn(dto);
+    when(diseaseNotificationTemplateDtoFactory.create(any(Bundle.class), any(Boolean.class)))
+        .thenReturn(dto);
     when(templateParser.process(dto, diseaseNotificationTemplate)).thenReturn("resultString");
     byte[] bytes = "resultString".getBytes();
     when(pdfGenerator.generatePdfFromHtml("resultString")).thenReturn(bytes);
@@ -119,6 +122,68 @@ class DiseaseNotificationServiceTest {
     PdfData pdfData =
         diseaseNotificationService.generatePdfFromBundleXmlString(DISEASE_NOTIFICATION_BUNDLE_XML);
     assertThat(pdfData.bytes()).isEqualTo(bytes);
+  }
+
+  @Nested
+  @SpringBootTest(properties = "feature.flag.pdf-second-page-default-value=true")
+  class FeatureFlagPdfSecondPageDefaultValueEnabled {
+    @Autowired private DiseaseNotificationService diseaseNotificationService;
+
+    @Test
+    void
+        generatePdfFromBundleJsonString_shouldCreateBinaryPdfFromJsonFhirBundle_defaultValuesSecondPage()
+            throws Exception {
+      final String pdfText =
+          generateAndValidateDiseaseNotificationPdf(
+              diseaseNotificationService.generatePdfFromBundleJsonString(
+                  DISEASE_NOTIFICATION_BUNDLE_MISSING_BIRTHDATE_PLZ_JSON));
+      assertThat(pdfText)
+          .contains("Geburtsdatum (Monat/Jahr) Keine Angabe")
+          .contains("Ersten 3 Ziffern der PLZ der Adresse Keine Angabe");
+    }
+
+    @Test
+    void generatePdfFromBundleJsonString_shouldCreateBinaryPdfFromJsonFhirBundle()
+        throws Exception {
+      final String pdfText =
+          generateAndValidateDiseaseNotificationPdf(
+              diseaseNotificationService.generatePdfFromBundleJsonString(
+                  DISEASE_NOTIFICATION_BUNDLE_JSON));
+      assertThat(pdfText)
+          .contains("Geburtsdatum (Monat/Jahr) 06/1999")
+          .contains("Ersten 3 Ziffern der PLZ der Adresse 123");
+    }
+  }
+
+  @Nested
+  @SpringBootTest(properties = "feature.flag.pdf-second-page-default-value=false")
+  class FeatureFlagPdfSecondPageDefaultValueDisabled {
+    @Autowired private DiseaseNotificationService diseaseNotificationService;
+
+    @Test
+    void
+        generatePdfFromBundleJsonString_shouldCreateBinaryPdfFromJsonFhirBundle_defaultValuesSecondPage()
+            throws Exception {
+      final String pdfText =
+          generateAndValidateDiseaseNotificationPdf(
+              diseaseNotificationService.generatePdfFromBundleJsonString(
+                  DISEASE_NOTIFICATION_BUNDLE_MISSING_BIRTHDATE_PLZ_JSON));
+      assertThat(pdfText)
+          .contains("Geburtsdatum (Monat/Jahr) \n")
+          .contains("Ersten 3 Ziffern der PLZ der Adresse \n");
+    }
+
+    @Test
+    void generatePdfFromBundleJsonString_shouldCreateBinaryPdfFromJsonFhirBundle()
+        throws Exception {
+      final String pdfText =
+          generateAndValidateDiseaseNotificationPdf(
+              diseaseNotificationService.generatePdfFromBundleJsonString(
+                  DISEASE_NOTIFICATION_BUNDLE_JSON));
+      assertThat(pdfText)
+          .contains("Geburtsdatum (Monat/Jahr) 06/1999")
+          .contains("Ersten 3 Ziffern der PLZ der Adresse 123");
+    }
   }
 
   @Nested

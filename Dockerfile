@@ -1,6 +1,6 @@
 # Declare Source Digest for the Base Image
-ARG SOURCE_DIGEST=sha256:257288f1dc49eb6984140869d104c0ea9ef884854eb357474a7b9ced7d01ef9e
-FROM gematik1/osadl-alpine-openjdk25-jre:1.0.8@${SOURCE_DIGEST}
+ARG SOURCE_DIGEST=sha256:7ea25bee8803671c7d3532c3111c7452c0291c751c3488e057d76066e6a7104c
+FROM gematik1/osadl-alpine-openjdk25-jre:1.1.4@${SOURCE_DIGEST}
 # inherit global build arg
 ARG SOURCE_DIGEST
 # As root: install OpenJDK and necessary native libraries for watermark image rendering

@@ -34,12 +34,12 @@
                 <span class="blue-font small-font"
                       th:text='#{common.notified.person.birthdate-short}'></span>
                 <span class="small-font"
-                      th:text='${laboratoryReportTemplateDto.notifiedPersonDTO.anonymized().birthdate()}'></span>
+                      th:text='${#strings.isEmpty(laboratoryReportTemplateDto.notifiedPersonDTO.anonymized().birthdate()) && laboratoryReportTemplateDto.isPdfSecondPageDefaultValue() ? #messages.msg("common.lifecycle.no-data") : laboratoryReportTemplateDto.notifiedPersonDTO.anonymized().birthdate()}'></span>
                 <br/>
                 <span class="blue-font small-font"
                       th:text='#{common.notified.person.postal-code-short}'></span>
                 <span class="small-font"
-                      th:text='${laboratoryReportTemplateDto.notifiedPersonDTO.anonymized().shortPostalCode()}'></span>
+                      th:text='${#strings.isEmpty(laboratoryReportTemplateDto.notifiedPersonDTO.anonymized().shortPostalCode()) && laboratoryReportTemplateDto.isPdfSecondPageDefaultValue() ? #messages.msg("common.lifecycle.no-data") : laboratoryReportTemplateDto.notifiedPersonDTO.anonymized().shortPostalCode()}'></span>
             </div>
             <br/>
             <br/>
@@ -61,10 +61,8 @@
             <br/>
             <br/>
             <div id="box-request-id">
-
                 <span class="blue-font small-font" th:text='#{laboratory-report.lab-report.order-number}'></span>
-                <span class="small-font"
-                      th:text='${laboratoryReportTemplateDto.labReport.labRequestId}'></span>
+                <span class="small-font" th:text='${#strings.isEmpty(laboratoryReportTemplateDto.labReport.labRequestId) && laboratoryReportTemplateDto.isPdfSecondPageDefaultValue() ? #messages.msg("common.lifecycle.no-data") : laboratoryReportTemplateDto.labReport.labRequestId}'></span>
             </div>
             <th:block th:if="${laboratoryReportTemplateDto.labReport.hasLabTest()}">
                 <br/>

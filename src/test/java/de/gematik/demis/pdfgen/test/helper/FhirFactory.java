@@ -62,6 +62,9 @@ public final class FhirFactory {
       readResourceFile("bundles/laboratoryReport/LaboratoryReportBundleDv1.json");
   public static final String LABORATORY_REPORT_BUNDLE_DV2_JSON =
       readResourceFile("bundles/laboratoryReport/LaboratoryReportBundleDv2.json");
+  public static final String LABORATORY_REPORT_BUNDLE_DV2_MISSING_BIRTHDATE_PLZ_LABORDERID_JSON =
+      readResourceFile(
+          "bundles/laboratoryReport/LaboratoryReportBundleDv2_missing_birthdate_plz_labOrderId.json");
   public static final String LABORATORY_REPORT_BUNDLE_DV2_WITHOUT_RELATES_TO_JSON =
       readResourceFile("bundles/laboratoryReport/LaboratoryReportBundleDv2_withoutRelatesTo.json");
   public static final String LABORATORY_REPORT_BUNDLE_DV2_WITH_CONTACT_TEXT_JSON =
@@ -97,6 +100,8 @@ public final class FhirFactory {
       readResourceFile("bundles/ValueTextExample.json");
   public static final String DISEASE_NOTIFICATION_BUNDLE_JSON =
       readResourceFile("bundles/disease/DiseaseNotificationBundle.json");
+  public static final String DISEASE_NOTIFICATION_BUNDLE_MISSING_BIRTHDATE_PLZ_JSON =
+      readResourceFile("bundles/disease/DiseaseNotificationBundle_missing_birthdate_plz.json");
   public static final String DISEASE_NOTIFICATION_BUNDLE_WITHOUT_LAB_SPECIMEN_TAKEN_JSON =
       readResourceFile("bundles/disease/DiseaseNotificationBundle_withoutLabSpecimenTaken.json");
   public static final String DISEASE_NOTIFICATION_BUNDLE_WITHOUT_LAB_SPECIMEN_LAB_DETAILS_JSON =
